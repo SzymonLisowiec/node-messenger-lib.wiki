@@ -13,6 +13,7 @@ var msg = new Message(recipient);
 
 #### setAttachment(attachment)
  * `attachment` - attachment object (all supported attachments [HERE](https://github.com/SzymonLisowiec/node-messenger-lib/wiki/Attachments)) >> _object_
+
 _Unfortunately Messenger not allow to send message with multiple attachments._
 
 #### addQuickReply(quickreply)
