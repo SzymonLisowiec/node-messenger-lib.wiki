@@ -75,6 +75,13 @@ You can remove event listener using a method **removeEventListener(type, listene
  * `payload` - Payload >> _string_
 [Read More](https://developers.facebook.com/docs/messenger-platform/webhook-reference/postback)
 
+#### quick_reply
+ * `id` - Message id >> _string_
+ * `sender` - Sender account id >> _string_
+ * `recipient` - Recipient account id >> _string_
+ * `time` - Timestamp >> _number_
+ * `payload` - Payload >> _string_
+
 #### account_linking
  * `sender` - Sender account id >> _string_
  * `recipient` - Recipient account id >> _string_
