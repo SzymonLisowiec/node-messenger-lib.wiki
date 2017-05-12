@@ -1,5 +1,13 @@
 `node-messenger-lib` is split into multiple parts. Currently: **Messenger (main)** and **MessengerProfile**.
 
+## Construction
+```javascript
+const Messenger = require('messenger-lib')({
+	verify_token: 'FACEBOOK_VERIFY_TOKEN',
+	page_token: 'FACEBOOK_PAGE_TOKEN'
+});
+```
+
 ## Methods
 
 #### webhook(request, response)
