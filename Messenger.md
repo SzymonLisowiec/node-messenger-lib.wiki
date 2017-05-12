@@ -61,11 +61,11 @@ You can remove event listener using a method **removeEventListener(type, listene
  * `watermark` - Timestamp of last delivered message >> _number_
  * `seq` - Sequence number >> _number_
 
-#### message_readed
+#### message_read
  * `sender` - Sender account id >> _string_
  * `recipient` - Recipient account id >> _string_
  * `time` - Timestamp >> _number_
- * `watermark` - Timestamp of last readed message >> _number_
+ * `watermark` - Timestamp of last read message >> _number_
  * `seq` - Sequence number >> _number_
 
 #### postback
