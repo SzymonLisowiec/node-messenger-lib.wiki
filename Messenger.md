@@ -2,6 +2,30 @@
 
 ## Methods
 
+#### webhook(request, response)
+You need to hook this function to requests listener for `POST` and `GET` methods on route `/webhook`.
+
+#### Message(recipients)
+ * `recipients` - Recipient id (_string_) or Array of multiple recipients ids
+
+[Go to read about using Message (send, attachments etc.)](https://github.com/SzymonLisowiec/node-messenger-lib/wiki/Message)
+
+#### MessengerProfile()
+[Go to read about using MessengerProfile(Get Started Button, Persistent Menu etc.)](https://github.com/SzymonLisowiec/node-messenger-lib/wiki/MessengerProfile)
+
+#### getUserProfile(userid[, callback])
+ * `userid` - e.g. sender of message >> _string_
+ * `callback` - Called when the requested data is available. >> _function_
+   * `response` - object with keys: `first_name`, `last_name`, `profile_pic`, `locale`, `timezone`, `gender`, `last_ad_referral`
+
+#### callAPI(action, method[, data, callback])
+ * `action` - API action e.g. /me/messages >> _string_
+ * `method` - method of request e.g. post >> _string_
+ * `data` - json object to send using request >> _string_
+ * `callback` - Called when the requested data is available. >> _function_
+   * `response`
+   * `body`
+
 ## Events
 ```javascript
 //Simple event listener
@@ -11,7 +35,7 @@ Messenger.on('message', function(message){
 ```
 You can remove event listener using a method **removeEventListener(type, listener)**.
 
-### message
+#### message
  * `id` - Message id >> _string_
  * `sender` - Sender account id >> _string_
  * `recipient` - Recipient account id >> _string_
@@ -23,7 +47,7 @@ You can remove event listener using a method **removeEventListener(type, listene
  * `appId` - If sender is a page, this property have app_id of this page >> _number_
  * `metadata` - Your custom data, included when sending message and receiving with echo >> _string_
 
-### message_delivered
+#### message_delivered
  * `ids` - Ids of delivered messages >> _array_
  * `sender` - Sender account id >> _string_
  * `recipient` - Recipient account id >> _string_
@@ -31,27 +55,35 @@ You can remove event listener using a method **removeEventListener(type, listene
  * `watermark` - Timestamp of last delivered message >> _number_
  * `seq` - Sequence number >> _number_
 
-### message_readed
+#### message_readed
  * `sender` - Sender account id >> _string_
  * `recipient` - Recipient account id >> _string_
  * `time` - Timestamp >> _number_
  * `watermark` - Timestamp of last readed message >> _number_
  * `seq` - Sequence number >> _number_
 
-### postback
+#### postback
  * `sender` - Sender account id >> _string_
  * `recipient` - Recipient account id >> _string_
  * `time` - Timestamp >> _number_
  * `payload` - Payload >> _string_
 [Read More](https://developers.facebook.com/docs/messenger-platform/webhook-reference/postback)
 
-### account_linking
+#### account_linking
  * `sender` - Sender account id >> _string_
  * `recipient` - Recipient account id >> _string_
  * `time` - Timestamp >> _number_
- * `account_linking` - Accoung linking data [Read More](https://developers.facebook.com/docs/messenger-platform/webhook-reference/account-linking) >> _string_
+ * `status` - `linked` or `unlinked`  >> _string_
+ * `authorization_code` - Authorization code  >> _string_
+[Read More](https://developers.facebook.com/docs/messenger-platform/webhook-reference/account-linking)
 
-### referral
+#### referral
  * `sender` - Sender account id >> _string_
  * `recipient` - Recipient account id >> _string_
  * `time` - Timestamp >> _number_
+ * `referral` - Referral data >> _object_
+    * `ref` - ref data if specified in the AD
+    * `ad_id` - id of the AD
+    * `source` - Source of visitor
+    * `type` - referral type
+[Read More](https://developers.facebook.com/docs/messenger-platform/webhook-reference/referral)
