@@ -1,6 +1,6 @@
 ## Construction
 ```javascript
-const Messenger = require('messenger-lib')({
+const Messenger = new require('messenger-lib')({
 	verify_token: 'FACEBOOK_VERIFY_TOKEN',
 	page_token: 'FACEBOOK_PAGE_TOKEN'
 });
