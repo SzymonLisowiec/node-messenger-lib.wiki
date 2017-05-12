@@ -1,4 +1,4 @@
-**node-messenger-lib** is a simple and light library to support API of Facebook's Messenger platform.
+`node-messenger-lib` is a simple and light library to support API of Facebook's Messenger platform.
 
 ## Installation:
 ```
