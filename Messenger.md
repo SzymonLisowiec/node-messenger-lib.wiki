@@ -3,7 +3,7 @@
 ## Methods
 
 #### webhook(request, response)
-You need to hook this function to requests listener for `POST` and `GET` methods on route `/webhook`.
+You need to hook this function to requests listener for `POST` and `GET` methods on route `/webhook`. [Look example](https://github.com/SzymonLisowiec/node-messenger-lib/wiki)
 
 #### Message(recipients)
  * `recipients` - Recipient id (_string_) or Array of multiple recipients ids
