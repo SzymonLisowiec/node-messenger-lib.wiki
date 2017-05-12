@@ -5,7 +5,7 @@
 npm install messenger-lib
 ```
 
-## Example:
+## Fast Example:
 ```javascript
 'use strict';
 const fs = require('fs');
@@ -40,12 +40,18 @@ Messenger.on('message', function(message){
 		
 		var msg = new Message(message.sender);
 		
-		msg.setText('Bot received your message: "'+message.text+'"');
+		msg.setText('Bot received your message: '+message.text);
 		msg.send();
 		
 	}
 	
 });
 ```
+Values to replace:
+ * _**FACEBOOK_VERIFY_TOKEN**_ - Random string to verification when register a webhook.
+ * _**FACEBOOK_PAGE_TOKEN**_ - https://developers.facebook.com/apps/<YOUR APP ID\>/messenger/
+ * _**YOUR_SSL_KEY_FILE**_ - Path to your SSL key file, e.g. domain.com.key
+ * _**YOUR_SSL_CRT_FILE**_ - Path to your SSL certificate file, e.g. domain.com.crt
 
-More documentacion in progress...
+## LICENSE
+MIT
